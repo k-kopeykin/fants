@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+backend/data/
+node_modules/
+dist/
+.vite/
+frontend/public/icons/
+legacy/uploads/

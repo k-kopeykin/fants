@@ -1,21 +1,17 @@
-# Базовый образ: легкий Python 3.12
-FROM python:3.12-slim
+FROM node:22-alpine AS web
+WORKDIR /web
+COPY frontend/package.json ./
+RUN npm install
+COPY frontend/ ./
+RUN npm run build
 
-# Рабочая директория внутри контейнера
-WORKDIR /app
-
-# Копируем зависимости и устанавливаем их
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Копируем весь код приложения
-COPY ./app ./app
-
-# Создаем папку для uploads внутри контейнера
-RUN mkdir -p /app/static/uploads
-
-# Открываем порт 8000
+FROM python:3.13-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /srv
+COPY backend/requirements.txt ./backend/requirements.txt
+RUN pip install -r backend/requirements.txt
+COPY backend/ ./backend/
+COPY --from=web /web/dist ./frontend/dist
+WORKDIR /srv/backend
 EXPOSE 8000
-
-# Команда запуска
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
