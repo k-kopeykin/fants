@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { exportDeck, importDeck } from '../backup'
+import { exportDeck, importDeck } from '../backup.js'
 
 export default function Settings({ open, onClose, sound, setSound, counts, installEvt, onInstalled, notify, onBump }) {
   const fileRef = useRef(null)
