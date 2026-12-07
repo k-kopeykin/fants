@@ -96,9 +96,8 @@ body::after {
   .flame { @apply grid h-11 w-11 place-items-center rounded-xl border transition; background: var(--surf); border-color: var(--line); color: var(--mut); }
   .flame.on { color: var(--amber); border-color: var(--amber); background: color-mix(in srgb, var(--amber) 14%, var(--surf)); box-shadow: 0 0 16px color-mix(in srgb, var(--amber) 45%, transparent); }
   .flame.on.f3 { color: var(--fire); border-color: var(--fire); box-shadow: 0 0 18px color-mix(in srgb, var(--fire) 55%, transparent); }
-
-  .fant-card { @apply relative flex flex-1 flex-col overflow-hidden rounded-3xl border; border-color: var(--line); background: var(--surf); box-shadow: 0 16px 44px rgba(0,0,0,.45); cursor: grab; touch-action: pan-y; }
-  .fant-card .media { @apply relative h-[46%] min-h-[150px]; background: var(--bg0); }
+  .fant-card .media { @apply relative h-[65%] min-h-[200px]; background: var(--bg0); }
+  .fant-card .media img, .fant-card .media video { @apply h-full w-full object-contain; }
   .fant-card .media img, .fant-card .media video { @apply h-full w-full object-cover; }
   .fant-card .cbody { @apply flex flex-1 flex-col gap-3 overflow-y-auto p-5; }
   .fant-card .task { @apply text-lg font-extrabold leading-relaxed; }
